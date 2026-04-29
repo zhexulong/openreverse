@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "decision_id",
+    "session_id",
+    "campaign_id",
+    "finding_ref",
+    "decision",
+    "knowledge_target",
+    "lineage_anchor",
+    "recurrence_relation",
+    "supporting_refs",
+    "notes"
+  ],
+  "properties": {
+    "decision_id": { "type": "string" },
+    "session_id": { "type": "string" },
+    "campaign_id": { "type": "string" },
+    "finding_ref": { "type": "string" },
+    "decision": {
+      "type": "string",
+      "enum": ["promote", "attach_recurrence", "hold", "reject", "conflict"]
+    },
+    "knowledge_target": {
+      "type": "string",
+      "enum": ["target_knowledge", "pending_synthesis"]
+    },
+    "lineage_anchor": { "type": "string" },
+    "recurrence_relation": { "type": "string" },
+    "supporting_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

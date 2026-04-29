@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/disposition.schema.json",
+  "title": "VerificationDisposition",
+  "type": "object",
+  "required": [
+    "outcome",
+    "summary",
+    "required_claims",
+    "satisfied_claims",
+    "unsatisfied_claims"
+  ],
+  "properties": {
+    "outcome": {
+      "type": "string",
+      "enum": ["pass", "fail", "inconclusive", "escalate"]
+    },
+    "summary": { "type": "string" },
+    "required_claims": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "satisfied_claims": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "unsatisfied_claims": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "escalation_reason": { "type": "string" }
+  },
+  "additionalProperties": false
+}

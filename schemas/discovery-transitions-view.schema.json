@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/discovery-transitions-view.schema.json",
+  "title": "DiscoveryTransitionsView",
+  "type": "object",
+  "required": ["session_id", "transitions"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "transitions": { "type": "array", "items": { "type": "object" } }
+  },
+  "additionalProperties": false
+}

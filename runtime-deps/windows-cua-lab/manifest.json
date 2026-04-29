@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "engine_id": "windows-cua-lab",
+  "display_name": "windows-cua-lab",
+  "source": {
+    "git_remote": "https://github.com/zhexulong/windows-cua-lab.git",
+    "pinned_revision": "51f01ac4a5a7d6fa6d15e6909fdc71f01cac0ad3"
+  },
+  "layout": {
+    "install_subpath": "windows-cua-lab",
+    "runner_entrypoint": "dist/apps/runner/src/main.js",
+    "broker_start_script": "windows-broker/scripts/start-desktop-broker.ps1"
+  }
+}

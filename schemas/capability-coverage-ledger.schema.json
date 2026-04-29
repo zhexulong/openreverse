@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/capability-coverage-ledger.schema.json",
+  "title": "CapabilityCoverageLedger",
+  "type": "object",
+  "required": ["session_id", "entries"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "capability_id",
+          "status",
+          "supporting_claims",
+          "supporting_states",
+          "supporting_transition_refs",
+          "notes"
+        ],
+        "properties": {
+          "capability_id": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["unknown", "seen", "partially_verified", "verified", "contradicted", "blocked"]
+          },
+          "supporting_claims": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "supporting_states": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "supporting_transition_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "notes": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

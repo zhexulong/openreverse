@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/current-turn-context.schema.json",
+  "title": "CurrentTurnContext",
+  "type": "object",
+  "required": ["session_id", "current_allowed_lanes"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "phase_ref": { "type": "string" },
+    "phase": { "type": "string" },
+    "phase_state": { "type": ["object", "null"] },
+    "run_contract_ref": { "type": "string" },
+    "read_before_act_snapshot_ref": { "type": "string" },
+    "turn_index_ref": { "type": "string" },
+    "current_observation_ref": { "type": "string" },
+    "current_observation": { "type": ["object", "null"] },
+    "current_turn_id": { "type": ["string", "null"] },
+    "current_turn_entry": { "type": ["object", "null"] },
+    "next_turn_id": { "type": ["string", "null"] },
+    "stop_reason": { "type": ["string", "null"] },
+    "runtime_stop_reason": { "type": ["string", "null"] },
+    "current_allowed_lanes": { "type": "array", "items": { "type": "string" } },
+    "current_runtime_state": { "type": ["string", "null"] },
+    "current_target_ref": { "type": ["object", "null"] },
+    "updated_at": { "type": "string" }
+  },
+  "additionalProperties": false
+}

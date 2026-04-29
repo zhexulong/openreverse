@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/workflow-skeleton.schema.json",
+  "title": "WorkflowSkeleton",
+  "type": "object",
+  "required": ["session_id", "workflow_id", "pack_id", "checkpoints"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "workflow_id": { "type": ["string", "null"] },
+    "pack_id": { "type": ["string", "null"] },
+    "checkpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["checkpoint_id", "summary", "required_claim_ids", "transition_refs", "evidence_refs", "finding_ids"],
+        "properties": {
+          "checkpoint_id": { "type": "string" },
+          "summary": { "type": "string" },
+          "required_claim_ids": { "type": "array", "items": { "type": "string" } },
+          "transition_refs": { "type": "array", "items": { "type": "string" } },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "finding_ids": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

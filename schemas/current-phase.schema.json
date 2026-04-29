@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/current-phase.schema.json",
+  "title": "CurrentPhase",
+  "type": "object",
+  "required": ["phase"],
+  "properties": {
+    "phase": { "type": "string" },
+    "session_id": { "type": "string" },
+    "next_turn_id": { "type": "string" },
+    "last_refusal_code": { "type": "string" },
+    "stop_reason": { "type": "string" },
+    "runtime_stop_reason": { "type": "string" },
+    "outcome": { "type": "string" },
+    "reconciliation_status": { "type": "string" }
+  },
+  "additionalProperties": false
+}

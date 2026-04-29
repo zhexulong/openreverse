@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/current-turn-packet.schema.json",
+  "title": "CurrentTurnPacket",
+  "type": "object",
+  "required": [
+    "session_id",
+    "phase",
+    "current_turn_id",
+    "current_observation_ref",
+    "current_observation_summary",
+    "surface_classification",
+    "target_window",
+    "last_outcome_kind",
+    "last_verification_status",
+    "last_refusal_code",
+    "requested_lane_candidates",
+    "allowed_lanes",
+    "lane_status",
+    "entry_lane_runtime_status",
+    "network_ingress_ref",
+    "target_actionability",
+    "deep_read_required",
+    "deep_read_reason_codes",
+    "recommended_read_refs",
+    "read_before_act_ref",
+    "current_turn_context_ref",
+    "packet_schema_version",
+    "packet_epoch",
+    "active_turn_id",
+    "derived_from_phase_ref",
+    "derived_from_turn_context_ref",
+    "derived_from_observation_ref",
+    "recent_turn_refs",
+    "packet_generated_at"
+  ],
+  "properties": {
+    "session_id": { "type": "string" },
+    "phase": { "type": "string" },
+    "current_turn_id": { "type": ["string", "null"] },
+    "current_observation_ref": { "type": "string" },
+    "current_observation_summary": { "type": ["string", "null"] },
+    "surface_classification": { "type": ["string", "null"] },
+    "target_window": {
+      "type": ["object", "null"],
+      "properties": {
+        "process_name": { "type": "string" },
+        "title": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "last_outcome_kind": { "type": ["string", "null"] },
+    "last_verification_status": { "type": ["string", "null"] },
+    "last_refusal_code": { "type": ["string", "null"] },
+    "requested_lane_candidates": { "type": "array", "items": { "type": "string" } },
+    "allowed_lanes": { "type": "array", "items": { "type": "string" } },
+    "lane_status": {
+      "type": "object",
+      "required": ["uia", "cua"],
+      "properties": {
+        "uia": {
+          "type": "object",
+          "required": ["state", "reason_codes", "source"],
+          "properties": {
+            "state": { "type": "string" },
+            "reason_codes": { "type": "array", "items": { "type": "string" } },
+            "source": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "cua": {
+          "type": "object",
+          "required": ["state", "reason_codes", "source"],
+          "properties": {
+            "state": { "type": "string" },
+            "reason_codes": { "type": "array", "items": { "type": "string" } },
+            "source": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "entry_lane_runtime_status": { "type": ["string", "null"] },
+    "network_ingress_ref": { "type": "string" },
+    "network_ingress_summary": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "target_actionability": {
+      "type": "object",
+      "required": ["runtime_state", "blocking_reasons"],
+      "properties": {
+        "runtime_state": { "type": "string" },
+        "blocking_reasons": { "type": "array", "items": { "type": "string" } },
+        "blocked_goal": { "type": ["string", "null"] },
+        "recommended_probe_kind": { "type": ["string", "null"] },
+        "source": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "runtime_stop_reason": { "type": ["string", "null"] },
+    "startup_failure_ref": { "type": ["string", "null"] },
+    "deep_read_required": { "type": "boolean" },
+    "deep_read_reason_codes": { "type": "array", "items": { "type": "string" } },
+    "recommended_read_refs": { "type": "array", "items": { "type": "string" } },
+    "blocked_until_reads_satisfied": { "type": "array", "items": { "type": "string" } },
+    "read_before_act_ref": { "type": "string" },
+    "current_turn_context_ref": { "type": "string" },
+    "packet_schema_version": { "type": "string" },
+    "packet_epoch": { "type": "string" },
+    "active_turn_id": { "type": ["string", "null"] },
+    "derived_from_phase_ref": { "type": "string" },
+    "derived_from_turn_context_ref": { "type": "string" },
+    "derived_from_observation_ref": { "type": ["string", "null"] },
+    "recent_turn_refs": { "type": "array", "items": { "type": "string" } },
+    "packet_generated_at": { "type": "string" }
+  },
+  "additionalProperties": false
+}

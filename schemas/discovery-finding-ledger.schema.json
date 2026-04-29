@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/discovery-finding-ledger.schema.json",
+  "title": "DiscoveryFindingLedger",
+  "type": "object",
+  "required": ["session_id", "findings"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "finding_id",
+          "finding_kind",
+          "status",
+          "title",
+          "summary",
+          "reproducibility",
+          "blast_radius",
+          "evidence_refs",
+          "transition_refs",
+          "related_claim_ids",
+          "related_capability_ids",
+          "open_questions",
+          "proposed_promotion_target"
+        ],
+        "properties": {
+          "finding_id": { "type": "string" },
+          "finding_kind": {
+            "type": "string",
+            "enum": [
+              "emergent_capability",
+              "emergent_protocol_feature",
+              "security_anomaly",
+              "unexpected_side_effect",
+              "state_family",
+              "route_gap",
+              "other"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["observed", "reproduced", "verified", "contradicted", "needs_followup"]
+          },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "reproducibility": {
+            "type": "string",
+            "enum": ["always", "flaky", "once", "unknown"]
+          },
+          "blast_radius": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "transition_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "related_claim_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "related_capability_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "open_questions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "proposed_promotion_target": {
+            "type": "string",
+            "enum": ["target_knowledge", "surface_catalog_candidate", "none"]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/discovery-state-registry-view.schema.json",
+  "title": "DiscoveryStateRegistryView",
+  "type": "object",
+  "required": ["session_id", "state_count", "states"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "state_count": { "type": "integer", "minimum": 0 },
+    "states": { "type": "array", "items": { "type": "object" } }
+  },
+  "additionalProperties": false
+}

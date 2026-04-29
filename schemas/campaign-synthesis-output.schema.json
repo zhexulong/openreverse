@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "synthesis_id",
+    "campaign_id",
+    "target_ref",
+    "input_knowledge_refs",
+    "workflow_model_ref",
+    "state_model_ref",
+    "design_hypotheses_ref",
+    "summary_ref",
+    "generated_at",
+    "workflow_count",
+    "state_count",
+    "design_hypothesis_count",
+    "source_session_ids",
+    "source_decision_ids",
+    "loaded_knowledge_refs"
+  ],
+  "properties": {
+    "synthesis_id": { "type": "string" },
+    "campaign_id": { "type": "string" },
+    "target_ref": {
+      "type": "object",
+      "required": ["target_class", "target_identity", "target_version"],
+      "properties": {
+        "target_class": { "type": "string" },
+        "target_identity": { "type": "string" },
+        "target_version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "input_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "workflow_model_ref": { "type": "string" },
+    "state_model_ref": { "type": "string" },
+    "design_hypotheses_ref": { "type": "string" },
+    "summary_ref": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "workflow_count": { "type": "number", "minimum": 0 },
+    "state_count": { "type": "number", "minimum": 0 },
+    "design_hypothesis_count": { "type": "number", "minimum": 0 },
+    "source_session_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "source_decision_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "loaded_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/surface-catalog-candidate-review.schema.json",
+  "title": "SurfaceCatalogCandidateReview",
+  "type": "object",
+  "required": [
+    "review_id",
+    "candidate_id",
+    "previous_queue_status",
+    "queue_status",
+    "target_ref",
+    "rationale",
+    "supporting_evidence_refs",
+    "supporting_transition_refs",
+    "reviewed_at",
+    "reviewer_kind"
+  ],
+  "properties": {
+    "review_id": { "type": "string" },
+    "candidate_id": { "type": "string" },
+    "previous_queue_status": {
+      "type": ["string", "null"],
+      "enum": ["queued", "in_review", "accepted", "rejected", "deferred", null]
+    },
+    "queue_status": {
+      "type": "string",
+      "enum": ["queued", "in_review", "accepted", "rejected", "deferred"]
+    },
+    "target_ref": {
+      "type": "object",
+      "required": ["target_class", "target_identity", "target_version"],
+      "properties": {
+        "target_class": { "type": "string" },
+        "target_identity": { "type": "string" },
+        "target_version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "rationale": { "type": "string" },
+    "supporting_evidence_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "supporting_transition_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reviewed_at": { "type": "string" },
+    "reviewer_kind": { "type": "string" }
+  },
+  "additionalProperties": false
+}

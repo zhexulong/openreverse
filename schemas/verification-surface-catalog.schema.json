@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/verification-surface-catalog.schema.json",
+  "title": "VerificationSurfaceCatalog",
+  "type": "object",
+  "required": ["catalog_id", "target_class", "entries"],
+  "properties": {
+    "catalog_id": { "type": "string" },
+    "target_class": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "capability_id",
+          "required_evidence_shape",
+          "required_lanes",
+          "verification_level",
+          "risk_level",
+          "default_applicability"
+        ],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "capability_id": { "type": "string" },
+          "required_evidence_shape": { "type": "string" },
+          "required_lanes": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "verification_level": { "type": "string" },
+          "risk_level": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "default_applicability": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

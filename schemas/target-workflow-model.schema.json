@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/target-workflow-model.schema.json",
+  "title": "TargetWorkflowModel",
+  "type": "object",
+  "required": ["target_id", "version", "workflows"],
+  "properties": {
+    "target_id": { "type": "string" },
+    "version": { "type": "string" },
+    "workflows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["workflow_id"],
+        "properties": {
+          "workflow_id": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "step_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

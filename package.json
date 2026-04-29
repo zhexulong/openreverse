@@ -1,0 +1,34 @@
+{
+  "name": "openreverse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate:public": "node ./scripts/validate-public-surface.mjs",
+    "init:agents": "node ./scripts/cli-init.mjs",
+    "install:cua-runtime": "node ./scripts/install-cua-runtime.mjs",
+    "install:mitmproxy": "node ./scripts/install-mitmproxy.mjs",
+    "doctor:cua-runtime": "node ./scripts/run-cua-runtime-doctor.mjs",
+    "doctor:network": "node ./scripts/run-network-runtime-doctor.mjs",
+    "verify:network-proxy": "node ./scripts/run-network-proxy-smoke.mjs",
+    "verify:network-local": "node ./scripts/run-network-local-smoke.mjs",
+    "verify:network-local-raw-tcp": "node ./scripts/run-network-local-raw-tcp-smoke.mjs",
+    "verify:network-local-elevated": "node ./scripts/run-network-local-elevated-verify.mjs",
+    "verify:network-runtime": "node ./scripts/run-network-runtime-verify.mjs",
+    "verify:network-ingress": "node ./scripts/run-network-ingress-verify.mjs",
+    "prepare:network-ingress-live-proof": "node ./scripts/run-network-ingress-live-proof-prepare.mjs",
+    "finalize:network-ingress-live-proof": "node ./scripts/run-network-ingress-live-proof-finalize.mjs",
+    "discover:network-ingress-hints": "node ./scripts/run-network-ingress-hint-discovery.mjs",
+    "resolve:network-ingress-controller": "node ./scripts/run-network-ingress-controller-resolve.mjs",
+    "diagnose:network-ingress-controller": "node ./scripts/run-network-ingress-controller-diagnostics.mjs",
+    "watch:codex": "node ./scripts/watch-codex-thread.mjs",
+    "mcp:stdio": "node ./scripts/run-openreverse-mcp-server.mjs",
+    "mcp:uia": "node ./scripts/run-openreverse-uia-mcp-server.mjs",
+    "mcp:cua": "node ./scripts/run-openreverse-cua-mcp-server.mjs",
+    "mcp:network": "node ./scripts/run-openreverse-network-mcp-server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.3.6"
+  }
+}

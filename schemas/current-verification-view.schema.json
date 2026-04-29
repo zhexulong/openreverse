@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/current-verification-view.schema.json",
+  "title": "CurrentVerificationView",
+  "type": "object",
+  "required": ["verified_claim_ids", "contradicted_claim_ids", "blocked_claim_ids"],
+  "properties": {
+    "verified_claim_ids": { "type": "array", "items": { "type": "string" } },
+    "contradicted_claim_ids": { "type": "array", "items": { "type": "string" } },
+    "blocked_claim_ids": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

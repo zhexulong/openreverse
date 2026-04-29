@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/reverse-engineering-summary.schema.json",
+  "title": "ReverseEngineeringSummary",
+  "type": "object",
+  "required": [
+    "synthesis_id",
+    "campaign_id",
+    "target_ref",
+    "input_knowledge_refs",
+    "workflow_model_ref",
+    "state_model_ref",
+    "design_hypotheses_ref",
+    "generated_at",
+    "workflow_count",
+    "state_count",
+    "design_hypothesis_count",
+    "critical_findings",
+    "recurring_findings",
+    "open_questions",
+    "workflow_ids",
+    "workflow_summaries",
+    "design_hypothesis_summaries",
+    "source_session_ids",
+    "source_decision_ids",
+    "loaded_knowledge_refs"
+  ],
+  "properties": {
+    "synthesis_id": { "type": "string" },
+    "campaign_id": { "type": "string" },
+    "target_ref": {
+      "type": "object",
+      "required": ["target_class", "target_identity", "target_version"],
+      "properties": {
+        "target_class": { "type": "string" },
+        "target_identity": { "type": "string" },
+        "target_version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "input_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "workflow_model_ref": { "type": "string" },
+    "state_model_ref": { "type": "string" },
+    "design_hypotheses_ref": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "workflow_count": { "type": "number", "minimum": 0 },
+    "state_count": { "type": "number", "minimum": 0 },
+    "design_hypothesis_count": { "type": "number", "minimum": 0 },
+    "critical_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "state_id",
+          "title",
+          "summary",
+          "status",
+          "reproducibility",
+          "blast_radius",
+          "lineage_ref",
+          "cross_run_recurrence",
+          "source_knowledge_refs",
+          "source_finding_ref",
+          "source_session_ids",
+          "source_decision_ids",
+          "supporting_evidence_refs",
+          "supporting_transition_refs",
+          "open_questions"
+        ],
+        "properties": {
+          "state_id": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["observed", "reproduced", "verified", "contradicted", "needs_followup"]
+          },
+          "reproducibility": {
+            "type": "string",
+            "enum": ["always", "flaky", "once", "unknown"]
+          },
+          "blast_radius": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "lineage_ref": { "type": "string" },
+          "cross_run_recurrence": { "type": "number", "minimum": 0 },
+          "source_knowledge_refs": { "type": "array", "items": { "type": "string" } },
+          "source_finding_ref": { "type": ["string", "null"] },
+          "source_session_ids": { "type": "array", "items": { "type": "string" } },
+          "source_decision_ids": { "type": "array", "items": { "type": "string" } },
+          "supporting_evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "supporting_transition_refs": { "type": "array", "items": { "type": "string" } },
+          "open_questions": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "recurring_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "state_id",
+          "title",
+          "summary",
+          "status",
+          "reproducibility",
+          "blast_radius",
+          "lineage_ref",
+          "cross_run_recurrence",
+          "source_knowledge_refs",
+          "source_finding_ref",
+          "source_session_ids",
+          "source_decision_ids",
+          "supporting_evidence_refs",
+          "supporting_transition_refs",
+          "open_questions"
+        ],
+        "properties": {
+          "state_id": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["observed", "reproduced", "verified", "contradicted", "needs_followup"]
+          },
+          "reproducibility": {
+            "type": "string",
+            "enum": ["always", "flaky", "once", "unknown"]
+          },
+          "blast_radius": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "lineage_ref": { "type": "string" },
+          "cross_run_recurrence": { "type": "number", "minimum": 0 },
+          "source_knowledge_refs": { "type": "array", "items": { "type": "string" } },
+          "source_finding_ref": { "type": ["string", "null"] },
+          "source_session_ids": { "type": "array", "items": { "type": "string" } },
+          "source_decision_ids": { "type": "array", "items": { "type": "string" } },
+          "supporting_evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "supporting_transition_refs": { "type": "array", "items": { "type": "string" } },
+          "open_questions": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "workflow_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "workflow_summaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "workflow_id",
+          "title",
+          "source_knowledge_refs",
+          "source_session_ids",
+          "source_decision_ids",
+          "supporting_state_ids"
+        ],
+        "properties": {
+          "workflow_id": { "type": "string" },
+          "title": { "type": "string" },
+          "source_knowledge_refs": { "type": "array", "items": { "type": "string" } },
+          "source_session_ids": { "type": "array", "items": { "type": "string" } },
+          "source_decision_ids": { "type": "array", "items": { "type": "string" } },
+          "supporting_state_ids": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "design_hypothesis_summaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hypothesis_id",
+          "summary",
+          "source_knowledge_refs",
+          "source_session_ids",
+          "source_decision_ids",
+          "supporting_state_ids"
+        ],
+        "properties": {
+          "hypothesis_id": { "type": "string" },
+          "summary": { "type": "string" },
+          "source_knowledge_refs": { "type": "array", "items": { "type": "string" } },
+          "source_session_ids": { "type": "array", "items": { "type": "string" } },
+          "source_decision_ids": { "type": "array", "items": { "type": "string" } },
+          "supporting_state_ids": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "source_session_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "source_decision_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "loaded_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

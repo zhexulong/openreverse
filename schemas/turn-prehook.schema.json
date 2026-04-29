@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/turn-prehook.schema.json",
+  "title": "TurnPreHook",
+  "type": "object",
+  "required": ["session_id", "turn_id"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "turn_id": { "type": "string" },
+    "decision": { "type": "string" },
+    "reason_code": { "type": "string" }
+  },
+  "additionalProperties": true
+}

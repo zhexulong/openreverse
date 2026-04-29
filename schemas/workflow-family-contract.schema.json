@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/workflow-family-contract.schema.json",
+  "title": "WorkflowFamilyContract",
+  "type": "object",
+  "required": [
+    "workflow_family_id",
+    "pack_id",
+    "target_class",
+    "target_process_names",
+    "entry_lane",
+    "allowed_lanes",
+    "default_probe_ids",
+    "required_claim_ids",
+    "high_priority_finding_kinds",
+    "review_trigger_policy",
+    "stop_conditions",
+    "finalize_conditions",
+    "deferred_conditions",
+    "network_prerequisites",
+    "accepted_ingress_families",
+    "preferred_ingress_family",
+    "external_managed_provider_hints",
+    "source_refs"
+  ],
+  "properties": {
+    "workflow_family_id": { "type": "string" },
+    "pack_id": { "type": "string" },
+    "target_class": { "type": "string" },
+    "target_process_names": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "entry_lane": { "type": "string" },
+    "allowed_lanes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "default_probe_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "required_claim_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "high_priority_finding_kinds": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "review_trigger_policy": {
+      "type": "object",
+      "required": ["trigger_on_blast_radius", "trigger_on_status"],
+      "properties": {
+        "trigger_on_blast_radius": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "trigger_on_status": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["observed", "reproduced", "verified", "contradicted", "needs_followup"]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "finalize_conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deferred_conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "network_prerequisites": {
+      "type": "object",
+      "required": ["requires_proxy_request_send_surface"],
+      "properties": {
+        "requires_proxy_request_send_surface": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "accepted_ingress_families": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["explicit_proxy_ingress", "external_managed_ingress"]
+      }
+    },
+    "preferred_ingress_family": {
+      "type": "string",
+      "enum": ["explicit_proxy_ingress", "external_managed_ingress"]
+    },
+    "external_managed_provider_hints": {
+      "type": "object",
+      "properties": {
+        "provider_kinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["mihomo"]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_refs": {
+      "type": "object",
+      "required": ["workflow_family_spec", "pack_spec"],
+      "properties": {
+        "workflow_family_spec": { "type": "string" },
+        "pack_spec": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/turn-refusal.schema.json",
+  "title": "TurnRefusal",
+  "type": "object",
+  "required": ["session_id", "turn_id", "blocking_reasons", "evidence_refs"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "turn_id": { "type": "string" },
+    "refusal_code": { "type": "string" },
+    "requested_lane": { "type": "string" },
+    "refused_proposal_ref": { "type": "string" },
+    "blocking_reasons": { "type": "array", "items": { "type": "string" } },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "refused_at": { "type": "string" }
+  },
+  "additionalProperties": true
+}

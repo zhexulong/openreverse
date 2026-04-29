@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/turn-observation.schema.json",
+  "title": "TurnObservation",
+  "type": "object",
+  "required": ["session_id", "turn_id", "observation_id", "summary", "observed_at", "evidence_refs"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "turn_id": { "type": "string" },
+    "observation_id": { "type": "string" },
+    "summary": { "type": "string" },
+    "observed_at": { "type": "string" },
+    "previous_observation_ref": { "type": ["string", "null"] },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "surface_classification": { "type": "string" },
+    "target_window": { "type": "object" },
+    "state_hash": { "type": "string" },
+    "screenshot_ref": { "type": "string" }
+  },
+  "additionalProperties": false
+}

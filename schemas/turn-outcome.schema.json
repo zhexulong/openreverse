@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/turn-outcome.schema.json",
+  "title": "TurnOutcome",
+  "type": "object",
+  "required": ["session_id", "turn_id", "evidence_refs", "route_diagnostics"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "turn_id": { "type": "string" },
+    "outcome_kind": { "type": "string" },
+    "execution_provider": { "type": "string" },
+    "verification_outcome": { "type": "string" },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "route_diagnostics": { "type": "array" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,37 @@
+/ref/
+/node_modules/
+/artifacts/
+/.codex/
+/.agents/
+/.claude/
+/.zed/
+/.codex.bak/
+/--target=codex/
+/windows-cua-lab
+/.env
+/.env.local
+/mcp.json
+/docs/superpowers/
+
+# Python caches
+**/__pycache__/
+*.pyc
+
+# .NET build outputs
+**/bin/
+**/obj/
+**/TestResults/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+.vs/
+
+# Logs / local temp files
+*.log
+*.tmp
+
+# Local runtime state
+**/.runtime/

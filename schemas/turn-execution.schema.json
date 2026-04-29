@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/turn-execution.schema.json",
+  "title": "TurnExecution",
+  "type": "object",
+  "required": ["session_id", "turn_id", "evidence_refs"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "turn_id": { "type": "string" },
+    "execution_provider": { "type": "string" },
+    "verification_outcome": { "type": "string" },
+    "proposal_ref": { "type": "string" },
+    "requested_lane": { "type": "string" },
+    "executed_lane": { "type": "string" },
+    "before_observation_ref": { "type": "string" },
+    "verification_ref": { "type": "string" },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "route_diagnostics": { "type": "array" },
+    "executed_at": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/campaign-design-hypotheses.schema.json",
+  "title": "CampaignDesignHypotheses",
+  "type": "object",
+  "required": ["campaign_id", "target_ref", "input_knowledge_refs", "design_hypotheses", "generated_at"],
+  "properties": {
+    "campaign_id": { "type": "string" },
+    "target_ref": {
+      "type": "object",
+      "required": ["target_class", "target_identity", "target_version"],
+      "properties": {
+        "target_class": { "type": "string" },
+        "target_identity": { "type": "string" },
+        "target_version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "input_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "design_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hypothesis_id", "summary", "source_knowledge_ref", "source_knowledge_refs", "source_session_ids", "source_decision_ids", "supporting_evidence_refs", "supporting_transition_refs", "supporting_state_ids"],
+        "properties": {
+          "hypothesis_id": { "type": "string" },
+          "summary": { "type": "string" },
+          "source_knowledge_ref": { "type": "string" },
+          "source_knowledge_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "source_session_ids": { "type": "array", "items": { "type": "string" } },
+          "source_decision_ids": { "type": "array", "items": { "type": "string" } },
+          "supporting_evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "supporting_transition_refs": { "type": "array", "items": { "type": "string" } },
+          "supporting_state_ids": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "generated_at": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/turn-proposal.schema.json",
+  "title": "TurnProposal",
+  "type": "object",
+  "required": ["session_id", "turn_id"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "turn_id": { "type": "string" },
+    "proposal_id": { "type": "string" },
+    "requested_lane": { "type": "string" },
+    "action_id": { "type": "string" },
+    "action_kind": { "type": "string" },
+    "target_ref": { "type": "string" },
+    "frontier_id": { "type": "string" },
+    "based_on_observation_ref": { "type": ["string", "null"] },
+    "payload": { "type": "object" },
+    "postcondition_intent": { "type": ["object", "null"] },
+    "visual_hints": { "type": "array" },
+    "risk_class": { "type": "string" }
+  },
+  "additionalProperties": false
+}

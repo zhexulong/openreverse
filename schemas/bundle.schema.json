@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/bundle.schema.json",
+  "title": "VerificationBundle",
+  "type": "object",
+  "required": ["session_id", "claims", "reviews", "disposition", "artifacts", "metadata", "layers"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "claim-result.schema.json" }
+    },
+    "reviews": {
+      "type": "array",
+      "items": { "$ref": "review-assessment.schema.json" }
+    },
+    "disposition": { "$ref": "disposition.schema.json" },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["timestamp", "artifact_count"],
+      "properties": {
+        "timestamp": { "type": "string" },
+        "provider_kind": { "type": "string" },
+        "artifact_count": { "type": "number" },
+        "route_diagnostic_count": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "layers": {
+      "type": "object",
+      "required": ["L0_Log", "L1_Transitions", "L2_WorkflowVerify", "L3_Coverage", "L4_Operational", "L5_Hypothesis"],
+      "properties": {
+        "L0_Log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "summary"],
+            "properties": {
+              "id": { "type": "string" },
+              "kind": { "type": "string" },
+              "summary": { "type": "string" },
+              "details": { "type": "object" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "L1_Transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["transition_id", "kind", "summary", "evidence_refs"],
+            "properties": {
+              "transition_id": { "type": "string" },
+              "kind": { "type": "string" },
+              "summary": { "type": "string" },
+              "evidence_refs": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "L2_WorkflowVerify": { "type": "array", "items": { "type": "object" } },
+        "L3_Coverage": { "type": "array", "items": { "type": "object" } },
+        "L4_Operational": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["providerKind", "routeGapCount", "routeDiagnosticCount", "routeReasonCodes", "eventCount", "evidenceKinds"],
+            "properties": {
+              "providerKind": { "type": "string" },
+              "routeGapCount": { "type": "number" },
+              "routeDiagnosticCount": { "type": "number" },
+              "routeReasonCodes": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "eventCount": { "type": "number" },
+              "evidenceKinds": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "L5_Hypothesis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["hypothesis_id", "summary"],
+            "properties": {
+              "hypothesis_id": { "type": "string" },
+              "summary": { "type": "string" },
+              "evidence_refs": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/hypothesis-set.schema.json",
+  "title": "HypothesisSet",
+  "type": "object",
+  "required": ["session_id", "entries"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hypothesis_id", "summary", "evidence_refs", "transition_refs", "source_kind", "intermediate_ref"],
+        "properties": {
+          "hypothesis_id": { "type": "string" },
+          "summary": { "type": "string" },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "transition_refs": { "type": "array", "items": { "type": "string" } },
+          "source_kind": { "type": "string" },
+          "intermediate_ref": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

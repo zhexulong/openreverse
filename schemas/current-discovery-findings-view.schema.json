@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/current-discovery-findings-view.schema.json",
+  "title": "CurrentDiscoveryFindingsView",
+  "type": "object",
+  "required": ["finding_counts", "critical_findings", "promoted_candidates", "active_findings"],
+  "properties": {
+    "finding_counts": {
+      "type": "object",
+      "required": ["observed", "reproduced", "verified", "contradicted", "needs_followup"],
+      "properties": {
+        "observed": { "type": "integer", "minimum": 0 },
+        "reproduced": { "type": "integer", "minimum": 0 },
+        "verified": { "type": "integer", "minimum": 0 },
+        "contradicted": { "type": "integer", "minimum": 0 },
+        "needs_followup": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "critical_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "title", "summary", "status", "reproducibility", "blast_radius", "related_capability_ids", "open_questions", "proposed_promotion_target"],
+        "properties": {
+          "finding_id": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "status": { "type": "string" },
+          "reproducibility": { "type": "string" },
+          "blast_radius": { "type": "string" },
+          "related_capability_ids": { "type": "array", "items": { "type": "string" } },
+          "open_questions": { "type": "array", "items": { "type": "string" } },
+          "proposed_promotion_target": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "promoted_candidates": { "type": "array", "items": { "type": "string" } },
+    "active_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "finding_kind", "title", "summary", "status", "reproducibility", "blast_radius", "related_capability_ids", "related_claim_ids", "transition_refs", "open_questions", "proposed_promotion_target"],
+        "properties": {
+          "finding_id": { "type": "string" },
+          "finding_kind": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "status": { "type": "string" },
+          "reproducibility": { "type": "string" },
+          "blast_radius": { "type": "string" },
+          "related_capability_ids": { "type": "array", "items": { "type": "string" } },
+          "related_claim_ids": { "type": "array", "items": { "type": "string" } },
+          "transition_refs": { "type": "array", "items": { "type": "string" } },
+          "open_questions": { "type": "array", "items": { "type": "string" } },
+          "proposed_promotion_target": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

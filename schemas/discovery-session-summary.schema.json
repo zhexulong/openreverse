@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/discovery-session-summary.schema.json",
+  "title": "DiscoverySessionSummary",
+  "type": "object",
+  "required": [
+    "session_id",
+    "provider_kind",
+    "route_id",
+    "stop_reason",
+    "state_count",
+    "transition_count",
+    "remaining_frontier_count",
+    "route_diagnostic_count",
+    "turn_count",
+    "online_discovery_status",
+    "reconciliation_status"
+  ],
+  "properties": {
+    "session_id": { "type": "string" },
+    "provider_kind": { "type": "string" },
+    "route_id": { "type": "string" },
+    "stop_reason": { "type": "string" },
+    "runtime_stop_reason": { "type": ["string", "null"] },
+    "state_count": { "type": "integer", "minimum": 0 },
+    "transition_count": { "type": "integer", "minimum": 0 },
+    "remaining_frontier_count": { "type": "integer", "minimum": 0 },
+    "route_diagnostic_count": { "type": "integer", "minimum": 0 },
+    "turn_count": { "type": "integer", "minimum": 0 },
+    "online_discovery_status": { "type": "string" },
+    "reconciliation_status": { "type": "string" },
+    "prehook_decision_count": { "type": "integer", "minimum": 0 },
+    "blocked_action_count": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

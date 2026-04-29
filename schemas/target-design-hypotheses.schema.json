@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/target-design-hypotheses.schema.json",
+  "title": "TargetDesignHypotheses",
+  "type": "object",
+  "required": ["target_id", "version", "design_hypotheses"],
+  "properties": {
+    "target_id": { "type": "string" },
+    "version": { "type": "string" },
+    "design_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hypothesis_id"],
+        "properties": {
+          "hypothesis_id": { "type": "string" },
+          "summary": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

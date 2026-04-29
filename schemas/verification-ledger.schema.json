@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/verification-ledger.schema.json",
+  "title": "VerificationLedger",
+  "type": "object",
+  "required": ["session_id", "entries"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "status",
+          "evidence_refs",
+          "transition_refs",
+          "confidence",
+          "last_updated_at",
+          "open_questions"
+        ],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_planned",
+              "planned",
+              "attempted",
+              "observed",
+              "verified",
+              "contradicted",
+              "blocked",
+              "inconclusive",
+              "not_applicable"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "transition_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "last_updated_at": { "type": "string" },
+          "open_questions": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

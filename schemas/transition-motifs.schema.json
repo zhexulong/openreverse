@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/transition-motifs.schema.json",
+  "title": "TransitionMotifs",
+  "type": "object",
+  "required": ["session_id", "entries"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["transition_motif_id", "summary", "transition_refs", "evidence_refs", "action_refs", "verification_outcomes"],
+        "properties": {
+          "transition_motif_id": { "type": "string" },
+          "summary": { "type": "string" },
+          "transition_refs": { "type": "array", "items": { "type": "string" } },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "action_refs": { "type": "array", "items": { "type": "string" } },
+          "verification_outcomes": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/current-coverage-view.schema.json",
+  "title": "CurrentCoverageView",
+  "type": "object",
+  "required": ["status_counts", "verified_capability_ids", "blocked_capability_ids", "partially_verified_capability_ids", "entries", "priority_capabilities"],
+  "properties": {
+    "status_counts": {
+      "type": "object",
+      "required": ["unknown", "seen", "partially_verified", "verified", "contradicted", "blocked"],
+      "properties": {
+        "unknown": { "type": "integer", "minimum": 0 },
+        "seen": { "type": "integer", "minimum": 0 },
+        "partially_verified": { "type": "integer", "minimum": 0 },
+        "verified": { "type": "integer", "minimum": 0 },
+        "contradicted": { "type": "integer", "minimum": 0 },
+        "blocked": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "verified_capability_ids": { "type": "array", "items": { "type": "string" } },
+    "blocked_capability_ids": { "type": "array", "items": { "type": "string" } },
+    "partially_verified_capability_ids": { "type": "array", "items": { "type": "string" } },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["capability_id", "status", "supporting_claims", "supporting_transition_refs", "note_count", "last_note"],
+        "properties": {
+          "capability_id": { "type": "string" },
+          "status": { "type": "string" },
+          "supporting_claims": { "type": "array", "items": { "type": "string" } },
+          "supporting_transition_refs": { "type": "array", "items": { "type": "string" } },
+          "note_count": { "type": "integer", "minimum": 0 },
+          "last_note": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "priority_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["capability_id", "status", "supporting_claims", "supporting_transition_refs", "note_count", "last_note"],
+        "properties": {
+          "capability_id": { "type": "string" },
+          "status": { "type": "string" },
+          "supporting_claims": { "type": "array", "items": { "type": "string" } },
+          "supporting_transition_refs": { "type": "array", "items": { "type": "string" } },
+          "note_count": { "type": "integer", "minimum": 0 },
+          "last_note": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

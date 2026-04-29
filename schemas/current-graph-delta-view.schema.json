@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/current-graph-delta-view.schema.json",
+  "title": "CurrentGraphDeltaView",
+  "type": "object",
+  "required": ["session_id", "transition_count", "recent_transition_ids"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "transition_count": { "type": "integer", "minimum": 0 },
+    "recent_transition_ids": { "type": "array", "items": { "type": "string" } },
+    "latest_transition": { "type": ["object", "null"] }
+  },
+  "additionalProperties": false
+}

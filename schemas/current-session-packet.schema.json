@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/current-session-packet.schema.json",
+  "title": "CurrentSessionPacket",
+  "type": "object",
+  "required": [
+    "session_id",
+    "phase",
+    "target_ref",
+    "objective_sketch",
+    "budget_status",
+    "run_contract_ref",
+    "session_discovery_model_ref",
+    "current_phase_ref",
+    "current_turn_context_ref",
+    "read_before_act_snapshot_ref",
+    "required_claim_status",
+    "priority_capabilities",
+    "active_findings",
+    "review_trigger_state",
+    "lane_status",
+    "network_ingress_ref",
+    "target_actionability",
+    "deep_read_required",
+    "deep_read_reason_codes",
+    "recommended_read_refs",
+    "open_question_count",
+    "contradiction_count",
+    "hypothesis_count",
+    "packet_schema_version",
+    "packet_epoch",
+    "active_turn_id",
+    "derived_from_phase_ref",
+    "derived_from_turn_context_ref",
+    "resume_read_refs",
+    "packet_generated_at"
+  ],
+  "properties": {
+    "session_id": { "type": "string" },
+    "phase": { "type": "string" },
+    "target_ref": {
+      "type": "object",
+      "required": ["target_class", "target_identity", "target_version"],
+      "properties": {
+        "target_class": { "type": "string" },
+        "target_identity": { "type": "string" },
+        "target_version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "objective_sketch": {
+      "type": ["object", "null"],
+      "required": ["objective_family", "summary"],
+      "properties": {
+        "objective_family": { "type": "string" },
+        "summary": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "budget_status": {
+      "type": "object",
+      "required": ["max_steps", "consumed_steps"],
+      "properties": {
+        "max_steps": { "type": ["integer", "null"] },
+        "consumed_steps": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "run_contract_ref": { "type": "string" },
+    "session_discovery_model_ref": { "type": "string" },
+    "current_phase_ref": { "type": "string" },
+    "current_turn_context_ref": { "type": "string" },
+    "read_before_act_snapshot_ref": { "type": "string" },
+    "required_claim_status": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "status"],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "status": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "priority_capabilities": { "type": "array", "items": { "type": "string" } },
+    "active_findings": { "type": "array", "items": { "type": "string" } },
+    "review_trigger_state": { "type": ["string", "null"] },
+    "lane_status": {
+      "type": "object",
+      "required": ["uia", "cua"],
+      "properties": {
+        "uia": {
+          "type": "object",
+          "required": ["state", "reason_codes", "source"],
+          "properties": {
+            "state": { "type": "string" },
+            "reason_codes": { "type": "array", "items": { "type": "string" } },
+            "source": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "cua": {
+          "type": "object",
+          "required": ["state", "reason_codes", "source"],
+          "properties": {
+            "state": { "type": "string" },
+            "reason_codes": { "type": "array", "items": { "type": "string" } },
+            "source": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "network_ingress_ref": { "type": "string" },
+    "network_ingress_summary": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "target_actionability": {
+      "type": "object",
+      "required": ["runtime_state", "blocking_reasons"],
+      "properties": {
+        "runtime_state": { "type": "string" },
+        "blocking_reasons": { "type": "array", "items": { "type": "string" } },
+        "blocked_goal": { "type": ["string", "null"] },
+        "recommended_probe_kind": { "type": ["string", "null"] },
+        "source": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "runtime_stop_reason": { "type": ["string", "null"] },
+    "startup_failure_ref": { "type": ["string", "null"] },
+    "deep_read_required": { "type": "boolean" },
+    "deep_read_reason_codes": { "type": "array", "items": { "type": "string" } },
+    "recommended_read_refs": { "type": "array", "items": { "type": "string" } },
+    "blocked_until_reads_satisfied": { "type": "array", "items": { "type": "string" } },
+    "open_question_count": { "type": "integer" },
+    "contradiction_count": { "type": "integer" },
+    "hypothesis_count": { "type": "integer" },
+    "packet_schema_version": { "type": "string" },
+    "packet_epoch": { "type": "string" },
+    "active_turn_id": { "type": ["string", "null"] },
+    "derived_from_phase_ref": { "type": "string" },
+    "derived_from_turn_context_ref": { "type": "string" },
+    "resume_read_refs": { "type": "array", "items": { "type": "string" } },
+    "packet_generated_at": { "type": "string" }
+  },
+  "additionalProperties": false
+}

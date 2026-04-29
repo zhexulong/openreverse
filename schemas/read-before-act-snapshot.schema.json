@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/read-before-act-snapshot.schema.json",
+  "title": "ReadBeforeActSnapshot",
+  "type": "object",
+  "required": ["session_id", "resume_context_present", "read_order", "reads"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "pack_id": { "type": ["string", "null"] },
+    "catalog_id": { "type": ["string", "null"] },
+    "workflow_family_id": { "type": ["string", "null"] },
+    "session_mode": { "type": ["string", "null"] },
+    "resume_context_present": { "type": "boolean" },
+    "read_order": { "type": "array", "items": { "type": "string" } },
+    "reads": {
+      "type": "object",
+      "required": [
+        "pinned_verification_surface_view",
+        "workflow_family_contract",
+        "pinned_knowledge_snapshot_view",
+        "runtime_preflight",
+        "network_ingress",
+        "entry_lane_runtime_config",
+        "target_actionability",
+        "current_session_views"
+      ],
+      "properties": {
+        "pinned_verification_surface_view": {
+          "type": "object",
+          "required": ["ref", "claim_ids"],
+          "properties": {
+            "ref": { "type": "string" },
+            "catalog_id": { "type": ["string", "null"] },
+            "target_class": { "type": ["string", "null"] },
+            "claim_ids": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "workflow_family_contract": {
+          "type": "object",
+          "required": [
+            "ref",
+            "default_probe_ids",
+            "required_claim_ids",
+            "allowed_lanes",
+            "high_priority_finding_kinds",
+            "review_trigger_policy",
+            "stop_conditions",
+            "finalize_conditions",
+            "deferred_conditions"
+          ],
+          "properties": {
+            "ref": { "type": "string" },
+            "workflow_family_id": { "type": ["string", "null"] },
+            "entry_lane": { "type": ["string", "null"] },
+            "default_probe_ids": { "type": "array", "items": { "type": "string" } },
+            "required_claim_ids": { "type": "array", "items": { "type": "string" } },
+            "allowed_lanes": { "type": "array", "items": { "type": "string" } },
+            "high_priority_finding_kinds": { "type": "array", "items": { "type": "string" } },
+            "review_trigger_policy": { "type": "object", "additionalProperties": true },
+            "stop_conditions": { "type": "array", "items": { "type": "string" } },
+            "finalize_conditions": { "type": "array", "items": { "type": "string" } },
+            "deferred_conditions": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "pinned_knowledge_snapshot_view": {
+          "type": "object",
+          "required": ["ref", "status", "finding_count", "workflow_count", "design_hypothesis_count", "critical_findings", "recurring_findings"],
+          "properties": {
+            "ref": { "type": "string" },
+            "status": { "type": "string" },
+            "finding_count": { "type": "integer", "minimum": 0 },
+            "workflow_count": { "type": "integer", "minimum": 0 },
+            "design_hypothesis_count": { "type": "integer", "minimum": 0 },
+            "critical_findings": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+            "recurring_findings": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+          },
+          "additionalProperties": false
+        },
+        "runtime_preflight": {
+          "type": "object",
+          "required": ["ref", "status"],
+          "properties": {
+            "ref": { "type": "string" },
+            "status": { "type": "string" },
+            "has_client": { "type": ["boolean", "null"] },
+            "has_cua_provider": { "type": ["boolean", "null"] },
+            "has_observe_impl": { "type": ["boolean", "null"] },
+            "has_execute_impl": { "type": ["boolean", "null"] },
+            "uia_probe_status": { "type": "string" },
+            "uia_probe_reason_code": { "type": ["string", "null"] },
+            "uia_probe_stage_id": { "type": ["string", "null"] },
+            "uia_probe_stage_kind": { "type": ["string", "null"] },
+            "uia_probe_timeout_ms": { "type": ["integer", "null"] },
+            "cua_probe_status": { "type": "string" },
+            "cua_probe_reason_code": { "type": ["string", "null"] },
+            "cua_probe_stage_id": { "type": ["string", "null"] },
+            "cua_probe_stage_kind": { "type": ["string", "null"] },
+            "cua_probe_timeout_ms": { "type": ["integer", "null"] },
+            "target_window_probe_status": { "type": "string" },
+            "target_window_probe_reason_code": { "type": ["string", "null"] },
+            "target_window_probe_stage_id": { "type": ["string", "null"] },
+            "target_window_probe_stage_kind": { "type": ["string", "null"] },
+            "target_window_probe_timeout_ms": { "type": ["integer", "null"] },
+            "network_probe_status": { "type": "string" },
+            "network_probe_reason_code": { "type": ["string", "null"] },
+            "network_probe_stage_id": { "type": ["string", "null"] },
+            "network_probe_stage_kind": { "type": ["string", "null"] },
+            "network_probe_timeout_ms": { "type": ["integer", "null"] },
+            "worker_endpoint": { "type": ["string", "null"] },
+            "proxy_path": {
+              "type": ["object", "null"],
+              "properties": {
+                "path_kind": { "type": "string", "const": "proxy" },
+                "readiness_state": { "type": "string" },
+                "binding_status": { "type": "string", "enum": ["bound", "not_bound", "unknown", "not_applicable"] },
+                "proxy_endpoint": { "type": ["object", "null"], "additionalProperties": true },
+                "limitations": { "type": "array", "items": { "type": "string" } },
+                "blocking_reasons": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["path_kind", "readiness_state"],
+              "additionalProperties": true
+            },
+            "network_ingress": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "ingress_provider_probe": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "proxy_ingress": {
+              "type": "object",
+              "required": [
+                "ingress_family",
+                "state",
+                "blocking_reasons",
+                "activation_requirements",
+                "verification_status",
+                "source"
+              ],
+              "properties": {
+                "ingress_family": { "type": "string", "const": "explicit_proxy_ingress" },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "activation_required",
+                    "observed_configuration_surface",
+                    "observed_endpoint_applied",
+                    "verified"
+                  ]
+                },
+                "blocking_reasons": { "type": "array", "items": { "type": "string" } },
+                "activation_requirements": { "type": "array", "items": { "type": "string" } },
+                "verification_status": { "type": "string", "enum": ["not_verified", "verified"] },
+                "source": { "type": "string", "enum": ["provider_baseline", "session_runtime"] }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "network_ingress": {
+          "type": "object",
+          "required": ["ref", "present", "contents"],
+          "properties": {
+            "ref": { "type": "string" },
+            "present": { "type": "boolean" },
+            "contents": {
+              "type": ["object", "null"],
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "entry_lane_runtime_config": {
+          "type": "object",
+          "required": ["ref", "lane_selection_mode", "allowed_lanes", "runtime_state", "blocking_reasons", "lane_status", "observe_adapter_ready", "execute_adapter_ready", "client_available", "cua_provider_available"],
+          "properties": {
+            "ref": { "type": "string" },
+            "entry_lane": { "type": ["string", "null"] },
+            "lane_selection_mode": { "type": "string" },
+            "allowed_lanes": { "type": "array", "items": { "type": "string" } },
+            "runtime_state": { "type": "string" },
+            "blocking_reasons": { "type": "array", "items": { "type": "string" } },
+            "lane_status": {
+              "type": "object",
+              "required": ["uia", "cua"],
+              "properties": {
+                "uia": {
+                  "type": "object",
+                  "required": ["state", "reason_codes", "source"],
+                  "properties": {
+                    "state": { "type": "string" },
+                    "reason_codes": { "type": "array", "items": { "type": "string" } },
+                    "source": { "type": "string" }
+                  },
+                  "additionalProperties": false
+                },
+                "cua": {
+                  "type": "object",
+                  "required": ["state", "reason_codes", "source"],
+                  "properties": {
+                    "state": { "type": "string" },
+                    "reason_codes": { "type": "array", "items": { "type": "string" } },
+                    "source": { "type": "string" }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "observe_adapter_ready": { "type": "boolean" },
+            "execute_adapter_ready": { "type": "boolean" },
+            "client_available": { "type": "boolean" },
+            "cua_provider_available": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "target_actionability": {
+          "type": "object",
+          "required": ["runtime_state", "blocking_reasons", "source"],
+          "properties": {
+            "runtime_state": { "type": "string", "enum": ["ready", "blocked"] },
+            "blocking_reasons": { "type": "array", "items": { "type": "string" } },
+            "blocked_goal": { "type": ["string", "null"] },
+            "recommended_probe_kind": { "type": ["string", "null"] },
+            "source": { "type": "string", "const": "target_actionability" }
+          },
+          "additionalProperties": false
+        },
+        "current_session_views": { "type": "object", "additionalProperties": true }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/campaign-state-model.schema.json",
+  "title": "CampaignStateModel",
+  "type": "object",
+  "required": ["campaign_id", "target_ref", "input_knowledge_refs", "states", "generated_at"],
+  "properties": {
+    "campaign_id": { "type": "string" },
+    "target_ref": {
+      "type": "object",
+      "required": ["target_class", "target_identity", "target_version"],
+      "properties": {
+        "target_class": { "type": "string" },
+        "target_identity": { "type": "string" },
+        "target_version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "input_knowledge_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "state_id",
+          "title",
+          "summary",
+          "status",
+          "reproducibility",
+          "blast_radius",
+          "lineage_ref",
+          "cross_run_recurrence",
+          "source_knowledge_refs",
+          "source_finding_ref",
+          "source_session_ids",
+          "source_decision_ids",
+          "supporting_evidence_refs",
+          "supporting_transition_refs",
+          "open_questions"
+        ],
+        "properties": {
+          "state_id": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["observed", "reproduced", "verified", "contradicted", "needs_followup"]
+          },
+          "reproducibility": {
+            "type": "string",
+            "enum": ["always", "flaky", "once", "unknown"]
+          },
+          "blast_radius": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "lineage_ref": { "type": "string" },
+          "cross_run_recurrence": { "type": "number", "minimum": 0 },
+          "source_knowledge_refs": { "type": "array", "items": { "type": "string" } },
+          "source_finding_ref": { "type": ["string", "null"] },
+          "source_session_ids": { "type": "array", "items": { "type": "string" } },
+          "source_decision_ids": { "type": "array", "items": { "type": "string" } },
+          "supporting_evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "supporting_transition_refs": { "type": "array", "items": { "type": "string" } },
+          "open_questions": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "generated_at": { "type": "string" }
+  },
+  "additionalProperties": false
+}

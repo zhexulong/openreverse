@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/target-knowledge-index.schema.json",
+  "title": "TargetKnowledgeIndex",
+  "type": "object",
+  "required": ["target_id", "version", "findings", "workflows", "design_hypotheses"],
+  "properties": {
+    "target_id": { "type": "string" },
+    "version": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "knowledge_entry_id",
+          "entry_kind",
+          "lineage_ref",
+          "title",
+          "summary",
+          "status",
+          "reproducibility",
+          "blast_radius",
+          "cross_run_recurrence",
+          "source_decision_ids",
+          "source_session_ids",
+          "supporting_evidence_refs",
+          "supporting_transition_refs"
+        ],
+        "properties": {
+          "knowledge_entry_id": { "type": "string" },
+          "entry_kind": {
+            "type": "string",
+            "enum": ["finding"]
+          },
+          "lineage_ref": { "type": "string" },
+          "finding_id": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["observed", "reproduced", "verified", "contradicted", "needs_followup"]
+          },
+          "reproducibility": {
+            "type": "string",
+            "enum": ["always", "flaky", "once", "unknown"]
+          },
+          "blast_radius": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "cross_run_recurrence": { "type": "number", "minimum": 0 },
+          "source_decision_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "source_session_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "supporting_evidence_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "supporting_transition_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "open_questions": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "design_hypotheses": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  },
+  "additionalProperties": false
+}

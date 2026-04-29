@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/current-runtime-observation.schema.json",
+  "title": "CurrentRuntimeObservation",
+  "type": "object",
+  "required": ["session_id", "observation", "snapshot", "hashes"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "turn_id": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "observation": { "type": "object" },
+    "snapshot": { "type": "object" },
+    "hashes": { "type": "object" }
+  },
+  "additionalProperties": false
+}

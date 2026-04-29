@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/turn-verification.schema.json",
+  "title": "TurnVerification",
+  "type": "object",
+  "required": ["session_id", "turn_id", "evidence_refs"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "turn_id": { "type": "string" },
+    "proposal_ref": { "type": "string" },
+    "status": { "type": "string" },
+    "verification_mode": { "type": "string" },
+    "verification_basis": { "type": "string" },
+    "expected_postcondition": { "type": ["object", "null"] },
+    "observed_effects": { "type": "array" },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "verified_at": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/contradiction-set.schema.json",
+  "title": "ContradictionSet",
+  "type": "object",
+  "required": ["session_id", "entries"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["contradiction_id", "summary", "evidence_refs", "related_claim_ids", "source_kind"],
+        "properties": {
+          "contradiction_id": { "type": "string" },
+          "summary": { "type": "string" },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "related_claim_ids": { "type": "array", "items": { "type": "string" } },
+          "source_kind": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

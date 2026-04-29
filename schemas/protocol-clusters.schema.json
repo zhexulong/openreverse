@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openreverse.local/schemas/protocol-clusters.schema.json",
+  "title": "ProtocolClusters",
+  "type": "object",
+  "required": ["session_id", "entries"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["protocol_cluster_id", "summary", "related_capability_ids", "evidence_refs", "transition_refs", "source_finding_ids"],
+        "properties": {
+          "protocol_cluster_id": { "type": "string" },
+          "summary": { "type": "string" },
+          "related_capability_ids": { "type": "array", "items": { "type": "string" } },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "transition_refs": { "type": "array", "items": { "type": "string" } },
+          "source_finding_ids": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

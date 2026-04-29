@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openreverse/session-discovery-model.schema.json",
+  "title": "SessionDiscoveryModel",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_id",
+    "pack_id",
+    "target_hint",
+    "objective_sketch",
+    "budget",
+    "surface_findings",
+    "interaction_findings",
+    "candidate_claims",
+    "claim_states",
+    "capability_hypotheses",
+    "workflow_hypotheses",
+    "state_hypotheses",
+    "open_questions",
+    "contradictions",
+    "network_ingress_ref",
+    "next_probe_candidates",
+    "section_names"
+  ],
+  "properties": {
+    "session_id": { "type": "string" },
+    "pack_id": { "type": ["string", "null"] },
+    "target_hint": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "process_name": { "type": "string" },
+            "window_title": { "type": "string" },
+            "target_description": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "objective_sketch": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["objective_family", "summary"],
+          "properties": {
+            "objective_family": { "type": "string" },
+            "summary": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "budget": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_steps": { "type": "integer" },
+            "max_idle_revisits": { "type": "integer" }
+          }
+        }
+      ]
+    },
+    "surface_findings": { "type": "array", "items": { "type": "object" } },
+    "interaction_findings": { "type": "array", "items": { "type": "object" } },
+    "candidate_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim_id", "source_finding_ids", "status", "maturity", "summary"],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "source_finding_ids": { "type": "array", "items": { "type": "string" } },
+          "status": { "type": "string", "enum": ["candidate", "observed", "reproduced", "verified", "contradicted", "satisfied", "insufficient-evidence", "escalate"] },
+          "maturity": { "type": "string", "enum": ["candidate", "observed", "reproduced", "verified", "contradicted"] },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "claim_states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim_id", "status", "claim_level", "confidence", "evidence_refs", "rationale", "issues", "followup_probes"],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "status": { "type": "string", "enum": ["satisfied", "contradicted", "insufficient-evidence", "escalate"] },
+          "claim_level": { "type": "string" },
+          "confidence": { "type": "number" },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "rationale": { "type": "string" },
+          "issues": { "type": "array", "items": { "type": "string" } },
+          "followup_probes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "capability_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capability_id", "source_finding_ids", "source_claim_ids", "status", "maturity", "summary"],
+        "properties": {
+          "capability_id": { "type": "string" },
+          "source_finding_ids": { "type": "array", "items": { "type": "string" } },
+          "source_claim_ids": { "type": "array", "items": { "type": "string" } },
+          "status": { "type": "string", "enum": ["observed", "partially_verified", "verified", "contradicted", "blocked"] },
+          "maturity": { "type": "string", "enum": ["observed", "partially_verified", "verified", "contradicted", "blocked"] },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "workflow_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["workflow_id", "summary", "source", "source_finding_ids", "maturity"],
+        "properties": {
+          "workflow_id": { "type": "string" },
+          "summary": { "type": "string" },
+          "source": { "type": "string" },
+          "source_finding_ids": { "type": "array", "items": { "type": "string" } },
+          "maturity": { "type": "string", "enum": ["seeded", "observed", "partially_verified"] }
+        }
+      }
+    },
+    "state_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["state_id", "summary", "source_finding_ids", "maturity"],
+        "properties": {
+          "state_id": { "type": "string" },
+          "summary": { "type": "string" },
+          "source_finding_ids": { "type": "array", "items": { "type": "string" } },
+          "maturity": { "type": "string", "enum": ["observed", "reproduced", "verified", "contradicted", "needs_followup"] }
+        }
+      }
+    },
+    "open_questions": { "type": "array", "items": { "type": "object" } },
+    "contradictions": { "type": "array", "items": { "type": "object" } },
+    "network_ingress_ref": { "type": "string" },
+    "network_ingress_summary": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "next_probe_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["probe_id", "summary"],
+        "properties": {
+          "probe_id": { "type": "string" },
+          "summary": { "type": "string" },
+          "probe_kind": { "type": "string", "enum": ["prerequisite_probe", "verification_probe", "exploration_probe"] },
+          "blocked_goal": { "type": "string" },
+          "unblocks_lane": { "type": "string" },
+          "blocker_reason_codes": { "type": "array", "items": { "type": "string" } },
+          "execution_owner": { "type": "string", "enum": ["horse_target_side", "runtime_network_provider"] },
+          "execution_channel": { "type": "string", "enum": ["target_surface", "network_provider_runtime"] },
+          "runtime_action_class": { "type": "string" },
+          "target_surface_class": { "type": "string" },
+          "probe_template": { "type": "string" },
+          "expected_observation": { "type": "string" },
+          "configuration_value": { "type": "object", "additionalProperties": true },
+          "configuration_value_ref": { "type": "string" },
+          "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+          "source_claim_id": { "type": "string" },
+          "source_finding_id": { "type": "string" }
+        }
+      }
+    },
+    "section_names": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["surface_findings", "interaction_findings", "candidate_claims", "claim_states", "capability_hypotheses", "workflow_hypotheses", "state_hypotheses", "open_questions", "contradictions", "next_probe_candidates"]
+      }
+    }
+  }
+}
